@@ -1,0 +1,24 @@
+<div class="contenedor">
+
+  <h2>Lista de Tareas</h2>
+
+  <div class="agregar-tarea">
+    <input [(ngModel)]="nuevaTarea" placeholder="Nueva tarea">
+    <button (click)="agregarTarea()">Agregar</button>
+  </div>
+
+  <div *ngIf="tareas.length === 0" class="sin-tareas">
+    No hay tareas registradas
+  </div>
+
+  <ul>
+    <li *ngFor="let tarea of tareas; let i = index">
+      {{ tarea }}
+      <div class="botones">
+        <button (click)="completarTarea(i)">✔</button>
+        <button (click)="eliminarTarea(i)">✖</button>
+      </div>
+    </li>
+  </ul>
+
+</div>
